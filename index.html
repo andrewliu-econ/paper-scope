@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://andrewliu-econ.github.io/paper-scope/">
+  <meta property="og:title" content="PaperScope · 中国高校经济与金融发表榜">
+  <meta property="og:description" content="按期刊筛选中国大陆高校在经济学与金融学期刊上的研究论文发表数量。">
+  <meta property="og:url" content="https://andrewliu-econ.github.io/paper-scope/">
+  <meta name="description" content="基于 OpenAlex 期刊发表数据的大陆高校经济与金融论文统计。">
+  <title>PaperScope · 中国高校经济与金融发表榜</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">MAINLAND CHINA · ECONOMICS &amp; FINANCE</p>
+        <h1>中国高校<br><span>经济与金融发表榜</span></h1>
+        <p class="hero__lede">从 2018 年到 2026 年，按期刊筛选中国大陆高校的论文发表数量。每篇文章中，同一所高校仅计一次。</p>
+        <div class="hero__meta" id="sourceMeta"></div>
+      </div>
+      <div class="hero__stats" id="heroStats" aria-label="数据概览"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel selector-panel" aria-labelledby="journalHeading">
+      <div class="panel__heading">
+        <div>
+          <p class="section-index">01 / 期刊选择</p>
+          <h2 id="journalHeading">选择要统计的期刊</h2>
+        </div>
+        <p class="panel__hint">可多选。选择 JOE 时，只会统计这些年在 JOE 发表过论文的大陆高校。</p>
+      </div>
+
+      <div class="selector-toolbar">
+        <label class="search-field">
+          <span class="sr-only">搜索期刊</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+          <input id="journalSearch" type="search" placeholder="搜索期刊简称或全名…" autocomplete="off">
+        </label>
+        <div class="toolbar-actions">
+          <button class="button button--quiet" id="selectAll" type="button">全选</button>
+          <button class="button button--quiet" id="selectNone" type="button">清空</button>
+        </div>
+      </div>
+
+      <div class="preset-row" id="presetRow" aria-label="快捷选择"></div>
+      <div class="journal-groups" id="journalGroups"></div>
+
+      <div class="selection-summary">
+        <span class="selection-dot" aria-hidden="true"></span>
+        <strong id="selectionText"></strong>
+        <span id="selectionBreakdown"></span>
+      </div>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="rankingHeading">
+      <div class="panel__heading results-heading">
+        <div>
+          <p class="section-index">02 / 机构统计</p>
+          <h2 id="rankingHeading">高校发表榜</h2>
+        </div>
+        <p class="panel__hint">点击高校可查看它在各本已选期刊上的篇数。</p>
+      </div>
+
+      <div class="result-toolbar">
+        <label class="search-field search-field--wide">
+          <span class="sr-only">搜索高校</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+          <input id="institutionSearch" type="search" placeholder="搜索高校中文名或英文名…" autocomplete="off">
+        </label>
+        <label class="sort-field">
+          <span>排序</span>
+          <select id="sortSelect">
+            <option value="total">发表总量</option>
+            <option value="name">高校名称</option>
+            <option value="journals">入选期刊数</option>
+          </select>
+        </label>
+        <button class="button button--accent" id="exportCsv" type="button">导出 CSV</button>
+      </div>
+
+      <div class="result-status" id="resultStatus"></div>
+
+      <div class="table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th class="col-rank" scope="col">排名</th>
+              <th scope="col">高校机构</th>
+              <th class="col-total" scope="col">总篇数</th>
+              <th class="col-detail" scope="col">期刊分布</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state__mark">∅</div>
+        <h3>当前选择下没有匹配结果</h3>
+        <p>请选择其他期刊，或清空高校搜索词。</p>
+      </div>
+    </section>
+
+    <section class="methodology" aria-labelledby="methodHeading">
+      <div>
+        <p class="section-index">03 / 口径说明</p>
+        <h2 id="methodHeading">数字是怎么算的？</h2>
+      </div>
+      <div class="method-grid">
+        <article>
+          <span>01</span>
+          <h3>按文章计数</h3>
+          <p>一篇文章若出现 2 位厦门大学作者，厦门大学仍只计 1 篇；不同文章分别累计。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>多校合作</h3>
+          <p>一篇文章涉及多所大陆高校时，每所高校各计 1 篇，不做作者人数分摊。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>大陆高校范围</h3>
+          <p>仅保留 OpenAlex 中 <code>country_code = CN</code> 且类型为 <code>education</code> 的机构；不含港澳台及中科院等非大学机构。</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>论文类型与来源</h3>
+          <p>只统计研究论文，排除 Comment、Reply、Corrigendum、Erratum、Editorial、Introduction 等条目。数据来自 OpenAlex；2026 年仍在收录中。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>PaperScope · Data: OpenAlex</span>
+    <span id="footerGenerated"></span>
+  </footer>
+
+  <dialog class="detail-dialog" id="detailDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="data/ranking-data.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "description": "Exclude non-research items that OpenAlex may classify as journal articles.",
+  "excluded_title_patterns": [
+    "(?i)^comment(?:\\s*$|\\s+on\\b)",
+    "(?i)^a\\s+comment\\s+on\\b",
+    "(?i)(?::\\s*|\\s-\\s*)comment\\s*$",
+    "(?i)^reply(?:\\s*$|\\s+to\\b|\\s*:)",
+    "(?i)(?::\\s*|\\s-\\s*)reply\\s*$",
+    "(?i)^rejoinder(?:\\s*$|\\s|:)",
+    "(?i)^response(?:\\s*$|\\s+to\\b|\\s*:)",
+    "(?i)^corrigendum(?:\\s*$|\\s|:)",
+    "(?i)^correction(?:\\s*$|\\s|:)",
+    "(?i)^erratum(?:\\s*$|\\s|:)",
+    "(?i)^editorial(?:\\s*$|\\s|:)",
+    "(?i)^editor['’]s note(?:\\s*$|\\s|:)",
+    "(?i)^introduction(?:\\s*$|\\s|:)"
+  ]
+}

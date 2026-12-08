@@ -1,0 +1,21 @@
+{
+  "W4416284826": {
+    "doi": "10.1016/j.jet.2026.106250",
+    "reason": "ScienceDirect lists Bingchao Huangfu at School of Economics, Huazhong University of Science and Technology; OpenAlex incorrectly assigns Nanjing Audit University.",
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S0022053126001109",
+    "authors": {
+      "Bingchao Huangfu": {
+        "mode": "replace",
+        "institutions": [
+          {
+            "id": "I47720641",
+            "ror": "00p991c53",
+            "display_name": "Huazhong University of Science and Technology",
+            "country_code": "CN",
+            "type": "education"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "journals": [
+    {
+      "key": "aer",
+      "name": "American Economic Review",
+      "short_name": "AER",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S23254222",
+      "issns": [
+        "0002-8282",
+        "1944-7981"
+      ]
+    },
+    {
+      "key": "qje",
+      "name": "The Quarterly Journal of Economics",
+      "short_name": "QJE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S203860005",
+      "issns": [
+        "0033-5533",
+        "1531-4650"
+      ]
+    },
+    {
+      "key": "jpe",
+      "name": "Journal of Political Economy",
+      "short_name": "JPE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S95323914",
+      "issns": [
+        "0022-3808",
+        "1537-534X"
+      ]
+    },
+    {
+      "key": "econometrica",
+      "name": "Econometrica",
+      "short_name": "ECMA",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S95464858",
+      "issns": [
+        "0012-9682",
+        "1468-0262"
+      ]
+    },
+    {
+      "key": "restud",
+      "name": "The Review of Economic Studies",
+      "short_name": "REStud",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S88935262",
+      "issns": [
+        "0034-6527",
+        "1467-937X"
+      ]
+    },
+    {
+      "key": "jet",
+      "name": "Journal of Economic Theory",
+      "short_name": "JET",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S149131268",
+      "issns": [
+        "0022-0531",
+        "1095-7235"
+      ]
+    },
+    {
+      "key": "jme",
+      "name": "Journal of Monetary Economics",
+      "short_name": "JME",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S6711363",
+      "issns": [
+        "0304-3932",
+        "1873-1295"
+      ]
+    },
+    {
+      "key": "joe",
+      "name": "Journal of Econometrics",
+      "short_name": "JOE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S127742747",
+      "issns": [
+        "0304-4076",
+        "1872-6895"
+      ]
+    },
+    {
+      "key": "qe",
+      "name": "Quantitative Economics",
+      "short_name": "QE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S156003414",
+      "issns": [
+        "1759-7323",
+        "1759-7331"
+      ]
+    },
+    {
+      "key": "te",
+      "name": "Theoretical Economics",
+      "short_name": "TE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S10997704",
+      "issns": [
+        "1555-7561",
+        "1933-6837"
+      ]
+    },
+    {
+      "key": "ier",
+      "name": "International Economic Review",
+      "short_name": "IER",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S179979277",
+      "issns": [
+        "0020-6598",
+        "1468-2354"
+      ]
+    },
+    {
+      "key": "jeea",
+      "name": "Journal of the European Economic Association",
+      "short_name": "JEEA",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S165087003",
+      "issns": [
+        "1542-4766",
+        "1542-4774"
+      ]
+    },
+    {
+      "key": "ej",
+      "name": "The Economic Journal",
+      "short_name": "EJ",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S45992627",
+      "issns": [
+        "0013-0133",
+        "1468-0297",
+        "1742-0350"
+      ]
+    },
+    {
+      "key": "restat",
+      "name": "The Review of Economics and Statistics",
+      "short_name": "REStat",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S180061323",
+      "issns": [
+        "0034-6535",
+        "1530-9142"
+      ]
+    },
+    {
+      "key": "jole",
+      "name": "Journal of Labor Economics",
+      "short_name": "JOLE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S8557221",
+      "issns": [
+        "0734-306X",
+        "1537-5307"
+      ]
+    },
+    {
+      "key": "jie_international",
+      "name": "Journal of International Economics",
+      "short_name": "JIE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S198098467",
+      "issns": [
+        "0022-1996",
+        "1873-0353"
+      ]
+    },
+    {
+      "key": "rand",
+      "name": "The RAND Journal of Economics",
+      "short_name": "RAND",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S34139249",
+      "issns": [
+        "0741-6261",
+        "1756-2171"
+      ]
+    },
+    {
+      "key": "jpube",
+      "name": "Journal of Public Economics",
+      "short_name": "JPubE",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S199447588",
+      "issns": [
+        "0047-2727",
+        "1879-2316"
+      ]
+    },
+    {
+      "key": "aej_macro",
+      "name": "American Economic Journal: Macroeconomics",
+      "short_name": "AEJ Macro",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S170166683",
+      "issns": [
+        "1945-7707",
+        "1945-7715"
+      ]
+    },
+    {
+      "key": "aej_micro",
+      "name": "American Economic Journal: Microeconomics",
+      "short_name": "AEJ Micro",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S96919139",
+      "issns": [
+        "1945-7669",
+        "1945-7685"
+      ]
+    },
+    {
+      "key": "jpe_macro",
+      "name": "Journal of Political Economy Macroeconomics",
+      "short_name": "JPE Macro",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S4387284021",
+      "issns": [
+        "2832-9341",
+        "2832-935X"
+      ]
+    },
+    {
+      "key": "jpe_micro",
+      "name": "Journal of Political Economy Microeconomics",
+      "short_name": "JPE Micro",
+      "tier": "A1",
+      "discipline": "economics",
+      "openalex_id": "S4387282238",
+      "issns": [
+        "2832-9368",
+        "2832-9376"
+      ]
+    },
+    {
+      "key": "jf",
+      "name": "The Journal of Finance",
+      "short_name": "JF",
+      "tier": "A1",
+      "discipline": "finance",
+      "openalex_id": "S5353659",
+      "issns": [
+        "0022-1082",
+        "1540-6261"
+      ]
+    },
+    {
+      "key": "jfe",
+      "name": "Journal of Financial Economics",
+      "short_name": "JFE",
+      "tier": "A1",
+      "discipline": "finance",
+      "openalex_id": "S149240962",
+      "issns": [
+        "0304-405X",
+        "1879-2774"
+      ]
+    },
+    {
+      "key": "rfs",
+      "name": "The Review of Financial Studies",
+      "short_name": "RFS",
+      "tier": "A1",
+      "discipline": "finance",
+      "openalex_id": "S170137484",
+      "issns": [
+        "0893-9454",
+        "1465-7368"
+      ]
+    },
+    {
+      "key": "management_science",
+      "name": "Management Science",
+      "short_name": "MS",
+      "tier": "A2",
+      "discipline": "finance",
+      "openalex_id": "S33323087",
+      "issns": [
+        "0025-1909",
+        "1526-5501"
+      ],
+      "section_filter": "finance"
+    },
+    {
+      "key": "jfqa",
+      "name": "Journal of Financial and Quantitative Analysis",
+      "short_name": "JFQA",
+      "tier": "A2",
+      "discipline": "finance",
+      "openalex_id": "S193228710",
+      "issns": [
+        "0022-1090",
+        "1756-6916"
+      ]
+    },
+    {
+      "key": "review_of_finance",
+      "name": "Review of Finance",
+      "short_name": "RF",
+      "tier": "A2",
+      "discipline": "finance",
+      "openalex_id": "S131117787",
+      "issns": [
+        "1572-3097",
+        "1875-824X"
+      ]
+    },
+    {
+      "key": "raps",
+      "name": "The Review of Asset Pricing Studies",
+      "short_name": "RAPS",
+      "tier": "A2",
+      "discipline": "finance",
+      "openalex_id": "S2735409286",
+      "issns": [
+        "2045-9920",
+        "2045-9939"
+      ]
+    },
+    {
+      "key": "rcfs",
+      "name": "The Review of Corporate Finance Studies",
+      "short_name": "RCFS",
+      "tier": "A2",
+      "discipline": "finance",
+      "openalex_id": "S2736251538",
+      "issns": [
+        "2046-9128",
+        "2046-9136"
+      ]
+    },
+    {
+      "key": "jbes",
+      "name": "Journal of Business and Economic Statistics",
+      "short_name": "JBES",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S18095783",
+      "issns": [
+        "0735-0015",
+        "1537-2707"
+      ]
+    },
+    {
+      "key": "red",
+      "name": "Review of Economic Dynamics",
+      "short_name": "RED",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S163499366",
+      "issns": [
+        "1094-2025",
+        "1096-6099"
+      ]
+    },
+    {
+      "key": "eer",
+      "name": "European Economic Review",
+      "short_name": "EER",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S69338747",
+      "issns": [
+        "0014-2921",
+        "1873-572X"
+      ]
+    },
+    {
+      "key": "jde",
+      "name": "Journal of Development Economics",
+      "short_name": "JDE",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S101209419",
+      "issns": [
+        "0304-3878",
+        "1872-6089"
+      ]
+    },
+    {
+      "key": "jeem",
+      "name": "Journal of Environmental Economics and Management",
+      "short_name": "JEEM",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S200872515",
+      "issns": [
+        "0095-0696",
+        "1096-0449"
+      ]
+    },
+    {
+      "key": "geb",
+      "name": "Games and Economic Behavior",
+      "short_name": "GEB",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S94044085",
+      "issns": [
+        "0899-8256",
+        "1090-2473"
+      ]
+    },
+    {
+      "key": "jhe",
+      "name": "Journal of Health Economics",
+      "short_name": "J Health E",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S166621295",
+      "issns": [
+        "0167-6296",
+        "1879-1646"
+      ]
+    },
+    {
+      "key": "jeh",
+      "name": "The Journal of Economic History",
+      "short_name": "J History E",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S122073985",
+      "issns": [
+        "0022-0507",
+        "1471-6372"
+      ]
+    },
+    {
+      "key": "jle",
+      "name": "The Journal of Law and Economics",
+      "short_name": "J Law E",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S998097505",
+      "issns": [
+        "0022-2186",
+        "1537-5285"
+      ]
+    },
+    {
+      "key": "jmcb",
+      "name": "Journal of Money, Credit and Banking",
+      "short_name": "JMCB",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S2058785",
+      "issns": [
+        "0022-2879",
+        "1538-4616"
+      ]
+    },
+    {
+      "key": "jue",
+      "name": "Journal of Urban Economics",
+      "short_name": "J Urban E",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S147692640",
+      "issns": [
+        "0094-1190",
+        "1095-9068"
+      ]
+    },
+    {
+      "key": "econometric_theory",
+      "name": "Econometric Theory",
+      "short_name": "Econometric Theory",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S49389958",
+      "issns": [
+        "0266-4666",
+        "1469-4360"
+      ]
+    },
+    {
+      "key": "jie_industrial",
+      "name": "The Journal of Industrial Economics",
+      "short_name": "J Indust E",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S99067594",
+      "issns": [
+        "0022-1821",
+        "1467-6451"
+      ]
+    },
+    {
+      "key": "jhr",
+      "name": "The Journal of Human Resources",
+      "short_name": "J Human R",
+      "tier": "A2",
+      "discipline": "economics",
+      "openalex_id": "S62957338",
+      "issns": [
+        "0022-166X",
+        "1548-8004"
+      ]
+    },
+    {
+      "key": "j_applied_econometrics",
+      "name": "Journal of Applied Econometrics",
+      "short_name": "J Appl Econometrics",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S85739584",
+      "issns": [
+        "0883-7252",
+        "1099-1255"
+      ]
+    },
+    {
+      "key": "j_comparative_economics",
+      "name": "Journal of Comparative Economics",
+      "short_name": "J Comp E",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S138645024",
+      "issns": [
+        "0147-5967",
+        "1095-7227"
+      ]
+    },
+    {
+      "key": "jebo",
+      "name": "Journal of Economic Behavior & Organization",
+      "short_name": "JEBO",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S62201805",
+      "issns": [
+        "0167-2681",
+        "1879-1751"
+      ]
+    },
+    {
+      "key": "ajae",
+      "name": "American Journal of Agricultural Economics",
+      "short_name": "AJAE",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S91754907",
+      "issns": [
+        "0002-9092",
+        "1467-8276"
+      ]
+    },
+    {
+      "key": "experimental_economics",
+      "name": "Experimental Economics",
+      "short_name": "Exp Econ",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S181493553",
+      "issns": [
+        "1386-4157",
+        "1573-6938"
+      ]
+    },
+    {
+      "key": "jedc",
+      "name": "Journal of Economic Dynamics and Control",
+      "short_name": "JEDC",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S44585919",
+      "issns": [
+        "0165-1889",
+        "1879-1743"
+      ]
+    },
+    {
+      "key": "jfec",
+      "name": "Journal of Financial Econometrics",
+      "short_name": "JFEC",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S207154782",
+      "issns": [
+        "1479-8409",
+        "1479-8417"
+      ]
+    },
+    {
+      "key": "j_math_e",
+      "name": "Journal of Mathematical Economics",
+      "short_name": "J Math E",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S202934171",
+      "issns": [
+        "0304-4068",
+        "1873-1538"
+      ]
+    },
+    {
+      "key": "j_popul_e",
+      "name": "Journal of Population Economics",
+      "short_name": "J Popul E",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S18284184",
+      "issns": [
+        "0933-1433",
+        "1432-1475"
+      ]
+    },
+    {
+      "key": "rsue",
+      "name": "Regional Science and Urban Economics",
+      "short_name": "RSUE",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S107631327",
+      "issns": [
+        "0166-0462",
+        "1879-2308"
+      ]
+    },
+    {
+      "key": "sje",
+      "name": "Scandinavian Journal of Economics",
+      "short_name": "SJE",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S165253824",
+      "issns": [
+        "0347-0520",
+        "1467-9442"
+      ]
+    },
+    {
+      "key": "e_econ_history",
+      "name": "Explorations in Economic History",
+      "short_name": "Explor Econ Hist",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S145471836",
+      "issns": [
+        "0014-4983",
+        "1090-2457"
+      ]
+    },
+    {
+      "key": "j_e_growth",
+      "name": "Journal of Economic Growth",
+      "short_name": "J Econ Growth",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S181171746",
+      "issns": [
+        "1381-4338",
+        "1573-7020"
+      ]
+    },
+    {
+      "key": "math_fin",
+      "name": "Mathematical Finance",
+      "short_name": "Math Finance",
+      "tier": "A3",
+      "discipline": "finance",
+      "openalex_id": "S133335107",
+      "issns": [
+        "0960-1627",
+        "1467-9965"
+      ]
+    },
+    {
+      "key": "j_fin_intermediation",
+      "name": "Journal of Financial Intermediation",
+      "short_name": "J Fin Intermediation",
+      "tier": "A3",
+      "discipline": "finance",
+      "openalex_id": "S5984737",
+      "issns": [
+        "1042-9573",
+        "1096-0473"
+      ]
+    },
+    {
+      "key": "j_fin_markets",
+      "name": "Journal of Financial Markets",
+      "short_name": "J Fin Markets",
+      "tier": "A3",
+      "discipline": "finance",
+      "openalex_id": "S127646213",
+      "issns": [
+        "1386-4181",
+        "1878-576X"
+      ]
+    },
+    {
+      "key": "cje",
+      "name": "Canadian Journal of Economics/Revue canadienne d'économie",
+      "short_name": "CJE",
+      "tier": "A3",
+      "discipline": "economics",
+      "openalex_id": "S76440981",
+      "issns": [
+        "0008-4085",
+        "1540-5982"
+      ]
+    }
+  ]
+}

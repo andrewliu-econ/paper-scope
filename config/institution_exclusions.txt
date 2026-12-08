@@ -1,0 +1,3 @@
+# OpenAlex institution IDs excluded because they are research institutes rather than universities.
+I4210099586
+I4403928416
