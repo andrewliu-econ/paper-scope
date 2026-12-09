@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
 import json
 import os
 import re
@@ -25,6 +26,10 @@ CACHE_DIR = DATA_DIR / "cache"
 OPENALEX_API = "https://api.openalex.org"
 USER_AGENT = "MainlandChinaEconRanking/1.0"
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
+REVIEW_ACK_RE = re.compile(
+    r"\b(?:thank|acknowledg|conference|workshop|seminar|summer institute|meeting|discussants?|participants?)\b",
+    re.IGNORECASE,
+)
 
 WORK_SELECT = ",".join(
     [
@@ -403,28 +408,49 @@ def extract_paper_institutions(
 def extract_paper_authors(
     work: dict[str, Any], excluded_ids: set[str] | None = None
 ) -> list[dict[str, Any]]:
-    """Map each author to their eligible mainland university affiliations."""
+    """Map each author to eligible mainland affiliations and audit evidence."""
     authorships = work.get("authorships") or []
     authors: dict[int, dict[str, Any]] = {}
     for record in _eligible_institution_records(work, excluded_ids):
         author_index = record["author_index"]
+        authorship = authorships[author_index] if author_index < len(authorships) else {}
         if author_index not in authors:
-            authorship = authorships[author_index] if author_index < len(authorships) else {}
             author = authorship.get("author") or {}
             name = (
                 authorship.get("raw_author_name")
                 or author.get("display_name")
                 or "Unknown author"
             )
-            authors[author_index] = {"name": str(name).strip(), "institutions": set()}
+            authors[author_index] = {
+                "name": str(name).strip(),
+                "institutions": set(),
+                "raw_affiliations": set(),
+            }
         authors[author_index]["institutions"].add(record["key"])
-    return [
-        {
-            "name": authors[index]["name"],
-            "institutions": sorted(authors[index]["institutions"]),
-        }
-        for index in sorted(authors)
-    ]
+        for raw_affiliation in authorship.get("raw_affiliation_strings") or []:
+            if str(raw_affiliation).strip():
+                authors[author_index]["raw_affiliations"].add(str(raw_affiliation).strip())
+
+    output = []
+    for index in sorted(authors):
+        institution_keys = sorted(authors[index]["institutions"])
+        raw_affiliations = sorted(authors[index]["raw_affiliations"])
+        flags = []
+        if len(institution_keys) > 1:
+            flags.append("multiple_mainland_institutions")
+        if len(raw_affiliations) > 2:
+            flags.append("multiple_affiliation_strings")
+        if any(REVIEW_ACK_RE.search(value) for value in raw_affiliations):
+            flags.append("acknowledgment_like_affiliation")
+        output.append(
+            {
+                "name": authors[index]["name"],
+                "institutions": institution_keys,
+                "raw_affiliations": raw_affiliations,
+                "review_flags": flags,
+            }
+        )
+    return output
 
 
 def is_finance_management_science(work: dict[str, Any]) -> bool:
@@ -508,6 +534,14 @@ def write_site_data(
 
             work_id_normalized = normalize_openalex_id(work.get("id"))
             identifier = (work.get("id") or "").rstrip("/").rsplit("/", 1)[-1]
+            authors = extract_paper_authors(work, excluded_ids)
+            review_flags = sorted(
+                {
+                    flag
+                    for author in authors
+                    for flag in author.get("review_flags", [])
+                }
+            )
             works_out.append(
                 {
                     "id": identifier,
@@ -516,7 +550,8 @@ def write_site_data(
                     "year": int(work.get("publication_year") or 0),
                     "journal": key,
                     "institutions": sorted(set(institution_keys)),
-                    "authors": extract_paper_authors(work, excluded_ids),
+                    "authors": authors,
+                    "review_flags": review_flags,
                 }
             )
 
@@ -574,6 +609,7 @@ def write_site_data(
         "management_science_candidates": ms_candidates,
         "management_science_included": ms_included,
         "non_research_excluded": non_research_excluded,
+        "review_record_count": sum(1 for work in works_out if work.get("review_flags")),
         "year_counts": {str(year): year_overview.get(year, 0) for year in range(from_year, to_year + 1)},
         "notes": [
             "OpenAlex publication metadata may lag the publisher's latest issues, especially for 2026.",
@@ -593,6 +629,61 @@ def write_site_data(
     }
 
 
+def write_affiliation_audit(payload: dict[str, Any]) -> None:
+    institutions = {item["key"]: item for item in payload.get("institutions", [])}
+    fields = [
+        "journal",
+        "year",
+        "title",
+        "work_id",
+        "doi",
+        "official_url",
+        "author",
+        "assigned_mainland_institutions",
+        "review_flags",
+        "raw_affiliation_strings",
+    ]
+
+    def rows_for(flagged_only: bool) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for work in payload.get("works", []):
+            if flagged_only and not work.get("review_flags"):
+                continue
+            for author in work.get("authors", []):
+                if flagged_only and not author.get("review_flags"):
+                    continue
+                assigned = [
+                    institutions.get(key, {}).get("name", key)
+                    for key in author.get("institutions", [])
+                ]
+                rows.append(
+                    {
+                        "journal": work.get("journal", ""),
+                        "year": work.get("year", ""),
+                        "title": work.get("title", ""),
+                        "work_id": work.get("id", ""),
+                        "doi": work.get("doi", ""),
+                        "official_url": work.get("doi") or f"https://openalex.org/{work.get('id', '')}",
+                        "author": author.get("name", ""),
+                        "assigned_mainland_institutions": " | ".join(assigned),
+                        "review_flags": " | ".join(author.get("review_flags", [])),
+                        "raw_affiliation_strings": " || ".join(author.get("raw_affiliations", [])),
+                    }
+                )
+        return rows
+
+    for filename, flagged_only in (
+        ("affiliation-audit.csv", True),
+        ("affiliation-audit-full.csv", False),
+    ):
+        rows = rows_for(flagged_only)
+        with (DATA_DIR / filename).open("w", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+        print(f"Wrote {filename}: {len(rows):,} author-affiliation rows.")
+
+
 def write_outputs(payload: dict[str, Any]) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     json_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
@@ -602,6 +693,7 @@ def write_outputs(payload: dict[str, Any]) -> None:
     (DATA_DIR / "ranking-data.js").write_text(
         f"window.RANKING_DATA = {json_text};\n", encoding="utf-8"
     )
+    write_affiliation_audit(payload)
     print(
         f"Wrote data for {payload['meta']['total_works']:,} works and "
         f"{payload['meta']['total_institutions']:,} institutions."

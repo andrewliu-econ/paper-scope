@@ -80,6 +80,8 @@
           </select>
         </label>
         <button class="button button--accent" id="exportCsv" type="button">导出 CSV</button>
+        <a class="button button--quiet" href="data/affiliation-audit.csv" download>下载待核验表</a>
+        <a class="button button--quiet" href="data/affiliation-audit-full.csv" download>完整署名表</a>
       </div>
 
       <div class="result-status" id="resultStatus"></div>
@@ -128,7 +130,7 @@
         <article>
           <span>04</span>
           <h3>论文类型与来源</h3>
-          <p>只统计研究论文，排除 Comment、Reply、Corrigendum、Erratum、Editorial、Introduction 等条目。数据来自 OpenAlex；2026 年仍在收录中。</p>
+          <p>只统计研究论文，排除 Comment、Reply、Corrigendum、Erratum、Editorial、Introduction 等条目。每篇论文可展开查看 OpenAlex 原始署名依据，并下载署名核验表。</p>
         </article>
       </div>
     </section>

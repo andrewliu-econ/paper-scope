@@ -202,6 +202,7 @@ h2 {
   padding: 10px 15px;
   font-size: 0.84rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
 }
@@ -496,6 +497,25 @@ footer {
 .paper-item h4 a:hover { color: var(--green); text-decoration-color: var(--green); }
 .paper-item__authors { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.75rem; line-height: 1.6; overflow-wrap: anywhere; }
 .paper-item__authors span { display: inline-block; margin-right: 7px; padding: 1px 6px; background: #eee9dd; border-radius: 4px; color: #6c756f; font-size: 0.64rem; font-weight: 700; }
+.paper-review-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  background: #fbebdf;
+  border: 1px solid #e8b99d;
+  border-radius: 999px;
+  color: #9a3f22;
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.paper-evidence { margin-top: 11px; border-top: 1px dashed #e4ded1; }
+.paper-evidence summary { padding-top: 9px; color: var(--green); font-size: 0.69rem; font-weight: 700; cursor: pointer; }
+.paper-evidence[open] summary { margin-bottom: 10px; }
+.evidence-list { display: grid; gap: 8px; }
+.evidence-author { padding: 9px 10px; background: #f7f3e9; border-radius: 7px; }
+.evidence-author__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 14px; font-size: 0.7rem; }
+.evidence-author__head span { color: var(--ink-soft); }
+.evidence-author p { margin: 5px 0 0; color: var(--ink-soft); font-size: 0.68rem; line-height: 1.55; overflow-wrap: anywhere; }
 .paper-more { width: 100%; margin-top: 12px; }
 
 @media (max-width: 900px) {

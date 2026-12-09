@@ -103,6 +103,24 @@ class NonResearchFilterTests(unittest.TestCase):
                 self.assertFalse(is_excluded_non_research_work({"title": title}, self.patterns))
 
 
+class AuthorReviewFlagTests(unittest.TestCase):
+    def test_multiple_mainland_affiliations_and_acknowledgment_are_flagged(self) -> None:
+        item = work("WFLAG", [[
+            institution("I1", "Sun Yat-sen University", ror="sysu"),
+            institution("I2", "Peking University", ror="pku"),
+        ]])
+        item["authorships"][0]["raw_affiliation_strings"] = [
+            "Peking University",
+            "Sun Yat-sen University",
+            "Conference workshop participants",
+        ]
+        authors = extract_paper_authors(item)
+        flags = set(authors[0]["review_flags"])
+        self.assertIn("multiple_mainland_institutions", flags)
+        self.assertIn("multiple_affiliation_strings", flags)
+        self.assertIn("acknowledgment_like_affiliation", flags)
+
+
 class AffiliationOverrideTests(unittest.TestCase):
     def test_manual_override_replaces_wrong_openalex_affiliation(self) -> None:
         item = work("W4416284826", [[institution("I206777745", "Nanjing Audit University", ror="04zj2bd87")]])
@@ -193,6 +211,20 @@ class GeneratedDataTests(unittest.TestCase):
         titles = {item["title"] for item in self.data["works"]}
         self.assertNotIn("A Price Theory of Multi-Sided Platforms: Comment", titles)
         self.assertGreater(self.data["meta"]["non_research_excluded"], 0)
+
+    def test_known_false_affiliations_are_corrected(self) -> None:
+        works = {item["id"]: item for item in self.data["works"]}
+        sy = next(item for item in self.data["institutions"] if item["name_en"] == "Sun Yat-sen University")
+        pk = next(item for item in self.data["institutions"] if item["name_en"] == "Peking University")
+        miaojie = works["W3148739890"]
+        self.assertNotIn(sy["key"], miaojie["institutions"])
+        self.assertIn(pk["key"], miaojie["institutions"])
+        self.assertNotIn("W3144103139", works)
+
+    def test_review_audit_files_exist(self) -> None:
+        self.assertGreater(self.data["meta"]["review_record_count"], 0)
+        self.assertTrue((ROOT / "data" / "affiliation-audit.csv").exists())
+        self.assertTrue((ROOT / "data" / "affiliation-audit-full.csv").exists())
 
     def test_excluded_institutes_absent(self) -> None:
         excluded = {"I4210099586", "I4403928416"}

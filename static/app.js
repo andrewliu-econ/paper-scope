@@ -68,6 +68,7 @@
       `数据来源 ${escapeHtml(meta.source)}`,
       `统计区间 ${meta.from_year}—${meta.to_year}`,
       `中国大陆高校 · ${escapeHtml(meta.institution_filter)}`,
+      `待核验署名 ${formatNumber(meta.review_record_count)} 条`,
       `生成于 ${formatDate(meta.generated_at)}`,
     ].map((text) => `<span>${text}</span>`).join("");
 
@@ -169,9 +170,11 @@
   function computeResults() {
     const institutions = new Map();
     let selectedWorks = 0;
+    let reviewWorks = 0;
     for (const work of data.works) {
       if (!state.selected.has(work.journal)) continue;
       selectedWorks += 1;
+      if ((work.review_flags || []).length) reviewWorks += 1;
       const uniqueKeys = new Set(work.institutions);
       for (const key of uniqueKeys) {
         const institution = institutionByKey.get(key);
@@ -204,16 +207,19 @@
       return left.institution.name.localeCompare(right.institution.name, "zh-CN");
     });
 
-    return { rows, selectedWorks, totalInstitutions: institutions.size };
+    return { rows, selectedWorks, totalInstitutions: institutions.size, reviewWorks };
   }
 
   function renderRankings() {
-    const { rows, selectedWorks, totalInstitutions } = computeResults();
+    const { rows, selectedWorks, totalInstitutions, reviewWorks } = computeResults();
     const maxTotal = rows.reduce((maximum, row) => Math.max(maximum, row.total), 1);
     const selectedArticleText = state.selected.size
       ? `已选 ${state.selected.size} 本期刊，共 ${formatNumber(selectedWorks)} 篇文章进入统计；`
       : "尚未选择期刊；";
-    $("#resultStatus").innerHTML = `${selectedArticleText} 找到 <strong>${formatNumber(rows.length)}</strong> 所高校。`;
+    const reviewText = reviewWorks
+      ? ` 其中 <strong>${formatNumber(reviewWorks)}</strong> 篇署名信息标为待核验。`
+      : "";
+    $("#resultStatus").innerHTML = `${selectedArticleText} 找到 <strong>${formatNumber(rows.length)}</strong> 所高校。${reviewText}`;
     $("#emptyState").hidden = rows.length !== 0;
     $(".table-wrap").hidden = rows.length === 0;
 
@@ -312,14 +318,37 @@
           ${visiblePapers.map((paper) => {
             const journal = journalByKey.get(paper.work.journal);
             const authors = paper.authors.length ? paper.authors.join("、") : "OpenAlex 未识别到该校作者姓名";
+            const reviewFlags = paper.work.review_flags || [];
+            const reviewBadge = reviewFlags.length
+              ? `<span class="paper-review-badge" title="${escapeHtml(reviewFlags.join(" | "))}">待核验</span>`
+              : "";
+            const evidenceAuthors = (paper.work.authors || [])
+              .filter((author) => (author.raw_affiliations || []).length)
+              .map((author) => {
+                const assigned = (author.institutions || [])
+                  .map((key) => institutionByKey.get(key)?.name || key)
+                  .join("、") || "未归属大陆高校";
+                const rawAffiliation = (author.raw_affiliations || []).join("；");
+                return `
+                  <div class="evidence-author">
+                    <div class="evidence-author__head"><strong>${escapeHtml(author.name)}</strong><span>归属：${escapeHtml(assigned)}</span></div>
+                    <p>原始署名：${escapeHtml(rawAffiliation)}</p>
+                  </div>
+                `;
+              }).join("");
             return `
               <article class="paper-item">
                 <div class="paper-item__meta">
                   <span class="paper-item__year">${escapeHtml(paper.work.year)}</span>
                   <span class="paper-item__journal">${escapeHtml(journal?.short_name || paper.work.journal)}</span>
+                  ${reviewBadge}
                 </div>
                 <h4><a href="${escapeHtml(paperUrl(paper.work))}" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.work.title)}</a></h4>
                 <p class="paper-item__authors"><span>该校作者</span>${escapeHtml(authors)}</p>
+                <details class="paper-evidence">
+                  <summary>查看 OpenAlex 署名依据</summary>
+                  <div class="evidence-list">${evidenceAuthors || "<p>无原始署名字符串可供核对。</p>"}</div>
+                </details>
               </article>
             `;
           }).join("")}

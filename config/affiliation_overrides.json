@@ -17,5 +17,43 @@
         ]
       }
     }
+  },
+  "W3148739890": {
+    "doi": "10.1016/j.jinteco.2021.103479",
+    "reason": "Publisher metadata and OpenAlex raw affiliations only support Peking University for Miaojie Yu; the Sun Yat-sen University affiliation is spurious.",
+    "source_url": "https://doi.org/10.1016/j.jinteco.2021.103479",
+    "authors": {
+      "Miaojie Yu": {
+        "mode": "replace",
+        "institutions": [
+          {
+            "id": "I20231570",
+            "ror": "02v51f717",
+            "display_name": "Peking University",
+            "country_code": "CN",
+            "type": "education"
+          }
+        ]
+      }
+    }
+  },
+  "W3144103139": {
+    "doi": "10.1257/aer.20200596",
+    "reason": "Crossref author affiliations list Rochester, LSE and CUHK. OpenAlex imported conference/acknowledgment names as affiliations.",
+    "source_url": "https://doi.org/10.1257/aer.20200596",
+    "authors": {
+      "Yan Bai": {
+        "mode": "replace",
+        "institutions": []
+      },
+      "Keyu Jin": {
+        "mode": "replace",
+        "institutions": []
+      },
+      "Dan Lu": {
+        "mode": "replace",
+        "institutions": []
+      }
+    }
   }
 }

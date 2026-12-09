@@ -11,8 +11,9 @@
 当前已生成的数据：
 
 - 期刊：61 本/板块
-- 论文：3,992 篇
+- 论文：3,991 篇
 - 大陆高校：235 所
+- 待核验署名记录：403 篇
 - 统计区间：2018—2026
 
 ## 立即运行
@@ -75,6 +76,8 @@ $env:OPENALEX_MAILTO = "你的邮箱"
 3. 在“高校发表榜”中搜索机构；
 4. 点击高校行，查看该校在每本已选期刊上的分布、论文题目和该校作者姓名；
 5. 在高校详情中点击某本期刊（例如 JOE），只显示该校在该刊的论文和对应作者；
+6. 标有“待核验”的论文可展开查看 OpenAlex 原始署名依据；
+7. 使用“下载待核验表”或“完整署名表”逐条核对 DOI 官方页面；
 5. 点击“导出 CSV”，导出当前筛选结果。
 
 网页默认选中所有有数据的期刊。
@@ -166,6 +169,9 @@ static/app.js                前端筛选、汇总、详情和导出
 static/styles.css            页面样式
 data/ranking-data.json       完整结构化数据
 data/ranking-data.js         网页直接读取的数据
+data/affiliation-audit.csv   高风险/待核验署名记录
+data/affiliation-audit-full.csv
+                             全部大陆机构作者署名审计数据
 data/cache/                  按期刊和时间范围缓存的原始 OpenAlex 数据
 tests/test_pipeline.py       去重、筛选、聚合和数据质量测试
 update_data.ps1              更新数据脚本
@@ -178,10 +184,25 @@ serve.ps1                    本地网页服务器
 python -m unittest discover -s tests -v
 ```
 
+## 署名核验
+
+系统会为作者单位自动标记以下风险：
+
+- 同一作者被关联到多所大陆高校；
+- 原始署名字符串超过两条；
+- 原始署名中出现 conference、workshop、summer institute、thank 等疑似致谢内容。
+
+网页中的“待核验”论文可以展开查看每个作者的 OpenAlex 原始署名。下载 `affiliation-audit.csv` 后，可按 DOI 打开官方页面确认；确认后的修正写入 `config/affiliation_overrides.json`，以后重算不会被覆盖。
+
+当前已经人工修正：
+
+- 余淼杰在 JIE 2021 论文中仅保留北京大学，移除错误关联的中山大学；
+- AER 2024 *Misallocation under Trade Liberalization* 的 Rochester、LSE、CUHK 作者被 OpenAlex 误挂了北大、复旦、清华，现已移除这些大陆机构。
+
 ## 数据限制
 
 - OpenAlex 对最新期刊的收录可能晚于出版社官网，2026 年数据尤其可能仍在更新；
-- 机构归属取决于 OpenAlex 对作者 affiliation 的解析质量；
+- 机构归属取决于 OpenAlex 对作者 affiliation 的解析质量；OpenAlex 有时会把致谢、会议名单或合作者单位错误写入作者单位；
 - 作者只写“某大学某学院”而未正确链接到 OpenAlex 机构时，可能漏计；
 - 作者姓名使用 OpenAlex 署名解析结果，英文名拼写可能与个人主页不同；同名作者不自动合并；
 - 当前只统计 OpenAlex 能识别到 `CN + education` 机构的论文；
