@@ -11,9 +11,9 @@
 当前已生成的数据：
 
 - 期刊：61 本/板块
-- 论文：3,991 篇
+- 论文：3,990 篇
 - 大陆高校：235 所
-- 待核验署名记录：403 篇
+- 待核验署名记录：1,082 篇
 - 统计区间：2018—2026
 
 ## 立即运行
@@ -189,7 +189,7 @@ python -m unittest discover -s tests -v
 系统会为作者单位自动标记以下风险：
 
 - 同一作者被关联到多所大陆高校；
-- 原始署名字符串超过两条；
+- 同一作者出现多个原始署名字符串；
 - 原始署名中出现 conference、workshop、summer institute、thank 等疑似致谢内容。
 
 网页中的“待核验”论文可以展开查看每个作者的 OpenAlex 原始署名。下载 `affiliation-audit.csv` 后，可按 DOI 打开官方页面确认；确认后的修正写入 `config/affiliation_overrides.json`，以后重算不会被覆盖。
@@ -197,7 +197,8 @@ python -m unittest discover -s tests -v
 当前已经人工修正：
 
 - 余淼杰在 JIE 2021 论文中仅保留北京大学，移除错误关联的中山大学；
-- AER 2024 *Misallocation under Trade Liberalization* 的 Rochester、LSE、CUHK 作者被 OpenAlex 误挂了北大、复旦、清华，现已移除这些大陆机构。
+- AER 2024 *Misallocation under Trade Liberalization* 的 Rochester、LSE、CUHK 作者被 OpenAlex 误挂了北大、复旦、清华，现已移除这些大陆机构；
+- JIE 2021 *Do multinationals transfer culture?* 的 Yifan Zhang 官方单位为香港中文大学，OpenAlex 因同名作者身份合并错误加入了中山大学，现已移除中山大学归属。
 
 ## 数据限制
 

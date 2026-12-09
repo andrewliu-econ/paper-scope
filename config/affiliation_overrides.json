@@ -55,5 +55,16 @@
         "institutions": []
       }
     }
+  },
+  "W2591974765": {
+    "doi": "10.1016/j.jinteco.2021.103518",
+    "reason": "Official article metadata lists Yifan Zhang at the Chinese University of Hong Kong. OpenAlex conflates this author with unrelated Yifan Zhang profiles and adds a spurious Sun Yat-sen University affiliation.",
+    "source_url": "https://doi.org/10.1016/j.jinteco.2021.103518",
+    "authors": {
+      "Yifan Zhang": {
+        "mode": "replace",
+        "institutions": []
+      }
+    }
   }
 }

@@ -438,7 +438,7 @@ def extract_paper_authors(
         flags = []
         if len(institution_keys) > 1:
             flags.append("multiple_mainland_institutions")
-        if len(raw_affiliations) > 2:
+        if len(raw_affiliations) > 1:
             flags.append("multiple_affiliation_strings")
         if any(REVIEW_ACK_RE.search(value) for value in raw_affiliations):
             flags.append("acknowledgment_like_affiliation")

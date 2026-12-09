@@ -220,6 +220,7 @@ class GeneratedDataTests(unittest.TestCase):
         self.assertNotIn(sy["key"], miaojie["institutions"])
         self.assertIn(pk["key"], miaojie["institutions"])
         self.assertNotIn("W3144103139", works)
+        self.assertNotIn("W2591974765", works)
 
     def test_review_audit_files_exist(self) -> None:
         self.assertGreater(self.data["meta"]["review_record_count"], 0)
