@@ -11,9 +11,9 @@
 当前已生成的数据：
 
 - 期刊：61 本/板块
-- 论文：3,990 篇
-- 大陆高校：235 所
-- 待核验署名记录：1,082 篇
+- 论文：4,070 篇
+- 大陆高校：237 所
+- 待核验署名记录：1,063 篇
 - 统计区间：2018—2026
 
 ## 立即运行
@@ -78,7 +78,7 @@ $env:OPENALEX_MAILTO = "你的邮箱"
 5. 在高校详情中点击某本期刊（例如 JOE），只显示该校在该刊的论文和对应作者；
 6. 标有“待核验”的论文可展开查看 OpenAlex 原始署名依据；
 7. 使用“下载待核验表”或“完整署名表”逐条核对 DOI 官方页面；
-5. 点击“导出 CSV”，导出当前筛选结果。
+8. 点击“导出 CSV”，导出当前筛选结果。
 
 网页默认选中所有有数据的期刊。
 
@@ -164,6 +164,7 @@ config/institution_exclusions.txt
 config/affiliation_overrides.json
                              已人工核验的作者机构修正表
 config/article_filters.json  非研究性论文标题排除规则
+config/accepted_papers.json  已接收/待刊论文人工核验清单
 index.html                   网页入口
 static/app.js                前端筛选、汇总、详情和导出
 static/styles.css            页面样式
@@ -199,6 +200,42 @@ python -m unittest discover -s tests -v
 - 余淼杰在 JIE 2021 论文中仅保留北京大学，移除错误关联的中山大学；
 - AER 2024 *Misallocation under Trade Liberalization* 的 Rochester、LSE、CUHK 作者被 OpenAlex 误挂了北大、复旦、清华，现已移除这些大陆机构；
 - JIE 2021 *Do multinationals transfer culture?* 的 Yifan Zhang 官方单位为香港中文大学，OpenAlex 因同名作者身份合并错误加入了中山大学，现已移除中山大学归属。
+
+## 已接收 / 待刊论文
+
+OpenAlex 和 Crossref 通常只能覆盖已经有 DOI 或已经 Online First 的论文，无法完整覆盖“已接收但尚未上线”的论文。因此项目增加了人工核验清单 `config/accepted_papers.json`：
+
+```json
+{
+  "papers": [
+    {
+      "id": "accepted-2026-example",
+      "journal_key": "ms",
+      "year": 2026,
+      "title": "论文题目",
+      "doi": "",
+      "source_url": "出版社或作者主页的接收证明链接",
+      "authors": [
+        {
+          "name": "作者姓名",
+          "openalex_institution_ids": ["I47720641"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+添加后重新运行 `fetch_data.py`，该论文会：
+
+- 计入对应期刊和高校；
+- 在网页中标记为“已接收/待刊”；
+- 自动和已上线论文按 DOI 去重；
+- 在署名核验表和导出结果中保留。
+
+## 署名单位口径
+
+当前统计采用“论文发表时的署名单位”，不按作者现在的任职单位回填历史论文。例如同一学者早年在其他大学发表的论文，不会因为后来跳槽而转给新单位。
 
 ## 数据限制
 

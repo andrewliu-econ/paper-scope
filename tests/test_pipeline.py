@@ -174,6 +174,51 @@ class AggregationTests(unittest.TestCase):
         self.assertTrue(all(author["institutions"] == ["ror:xmu"] for author in payload["works"][0]["authors"]))
 
 
+class AcceptedPaperTests(unittest.TestCase):
+    def test_manual_accepted_paper_is_counted_and_labeled(self) -> None:
+        journals = [{
+            "key": "ms",
+            "name": "Management Science",
+            "short_name": "MS",
+            "tier": "A2",
+            "discipline": "finance",
+            "openalex_id": "S1",
+        }]
+        enriched = {
+            "I47720641": {
+                "id": "https://openalex.org/I47720641",
+                "display_name": "Huazhong University of Science and Technology",
+                "ror": "https://ror.org/00p991c53",
+                "country_code": "CN",
+                "type": "education",
+            }
+        }
+        payload = write_site_data(
+            journals=journals,
+            journal_works={"ms": []},
+            enriched=enriched,
+            from_year=2018,
+            to_year=2026,
+            name_overrides={},
+            excluded_ids=set(),
+            accepted_papers=[{
+                "id": "accepted-demo",
+                "journal_key": "ms",
+                "year": 2026,
+                "title": "Accepted Asset Pricing Paper",
+                "source_url": "https://example.org/accepted",
+                "authors": [{
+                    "name": "Cheng Yan",
+                    "openalex_institution_ids": ["I47720641"],
+                }],
+            }],
+        )
+        self.assertEqual(payload["meta"]["accepted_record_count"], 1)
+        self.assertEqual(payload["works"][0]["status"], "accepted")
+        self.assertEqual(payload["works"][0]["journal"], "ms")
+        self.assertEqual(payload["works"][0]["authors"][0]["name"], "Cheng Yan")
+
+
 class GeneratedDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

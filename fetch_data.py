@@ -77,6 +77,16 @@ def normalize_ror(value: str | None) -> str | None:
     return value
 
 
+def load_accepted_papers(path: Path | None = None) -> list[dict[str, Any]]:
+    config_path = path or (ROOT / "config" / "accepted_papers.json")
+    if not config_path.exists():
+        return []
+    with config_path.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    papers = payload.get("papers") or []
+    return [item for item in papers if isinstance(item, dict)]
+
+
 def load_article_filter_patterns(path: Path | None = None) -> tuple[str, ...]:
     config_path = path or (ROOT / "config" / "article_filters.json")
     if not config_path.exists():
@@ -480,6 +490,7 @@ def write_site_data(
     excluded_ids: set[str] | None = None,
     affiliation_overrides: dict[str, dict[str, Any]] | None = None,
     excluded_title_patterns: tuple[str, ...] = (),
+    accepted_papers: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     institutions: dict[str, dict[str, Any]] = {}
     works_out: list[dict[str, Any]] = []
@@ -552,8 +563,94 @@ def write_site_data(
                     "institutions": sorted(set(institution_keys)),
                     "authors": authors,
                     "review_flags": review_flags,
+                    "status": "published",
                 }
             )
+
+    # Merge manually verified accepted/in-press papers after published records.
+    published_dois = {
+        str(work.get("doi") or "").strip().lower()
+        for work in works_out
+        if str(work.get("doi") or "").strip()
+    }
+    journals_by_key = {journal["key"]: journal for journal in journals}
+    for index, accepted in enumerate(accepted_papers or [], start=1):
+        journal_key = str(accepted.get("journal_key") or "").strip()
+        if journal_key not in journals_by_key:
+            raise ValueError(f"Accepted paper #{index} has unknown journal_key: {journal_key!r}")
+        doi = str(accepted.get("doi") or "").strip()
+        if doi and doi.lower() in published_dois:
+            continue
+        title = str(accepted.get("title") or "").strip()
+        if not title:
+            raise ValueError(f"Accepted paper #{index} is missing a title.")
+        accepted_id = str(accepted.get("id") or f"accepted-{journal_key}-{index}")
+        if accepted_id in seen_work_ids:
+            raise ValueError(f"Duplicate accepted paper id: {accepted_id}")
+        seen_work_ids.add(accepted_id)
+
+        accepted_authors: list[dict[str, Any]] = []
+        accepted_institution_keys: set[str] = set()
+        for author in accepted.get("authors") or []:
+            author_name = str(author.get("name") or "").strip()
+            if not author_name:
+                continue
+            author_keys: list[str] = []
+            for openalex_id in author.get("openalex_institution_ids") or []:
+                normalized_id = normalize_openalex_id(str(openalex_id))
+                item = enriched.get(normalized_id or "")
+                if not item:
+                    raise ValueError(
+                        f"Accepted paper {accepted_id!r} references unknown institution {openalex_id!r}"
+                    )
+                if item.get("country_code") != "CN" or item.get("type") != "education":
+                    continue
+                if normalized_id in (excluded_ids or set()):
+                    continue
+                ror = normalize_ror(item.get("ror"))
+                inst_key = f"ror:{ror}" if ror else f"openalex:{normalized_id}"
+                author_keys.append(inst_key)
+                accepted_institution_keys.add(inst_key)
+                institutions.setdefault(
+                    inst_key,
+                    {
+                        "key": inst_key,
+                        "ror": ror or "",
+                        "openalex_id": normalized_id or "",
+                        "name": item.get("display_name") or "Unknown institution",
+                        "name_en": item.get("display_name") or "Unknown institution",
+                        "name_zh": "",
+                    },
+                )
+            if author_keys:
+                source_note = accepted.get("source_url") or "Manual accepted-paper registry"
+                accepted_authors.append(
+                    {
+                        "name": author_name,
+                        "institutions": sorted(set(author_keys)),
+                        "raw_affiliations": [f"Manual verification: {source_note}"],
+                        "review_flags": [],
+                    }
+                )
+        if not accepted_authors:
+            continue
+        source_url = str(accepted.get("source_url") or "").strip()
+        works_out.append(
+            {
+                "id": accepted_id,
+                "doi": doi,
+                "title": title,
+                "year": int(accepted.get("year") or to_year),
+                "journal": journal_key,
+                "institutions": sorted(accepted_institution_keys),
+                "authors": accepted_authors,
+                "review_flags": [],
+                "status": "accepted",
+                "source_url": source_url,
+            }
+        )
+        journal_counts[journal_key] = journal_counts.get(journal_key, 0) + 1
+        journal_institution_keys.setdefault(journal_key, set()).update(accepted_institution_keys)
 
     # Resolve Chinese names and canonical OpenAlex institution records.
     overrides = name_overrides or {}
@@ -610,12 +707,14 @@ def write_site_data(
         "management_science_included": ms_included,
         "non_research_excluded": non_research_excluded,
         "review_record_count": sum(1 for work in works_out if work.get("review_flags")),
+        "accepted_record_count": sum(1 for work in works_out if work.get("status") == "accepted"),
         "year_counts": {str(year): year_overview.get(year, 0) for year in range(from_year, to_year + 1)},
         "notes": [
             "OpenAlex publication metadata may lag the publisher's latest issues, especially for 2026.",
             "A small manual list excludes research institutes that OpenAlex incorrectly types as education.",
             "Manually verified author-affiliation corrections are stored in config/affiliation_overrides.json.",
             "Non-research items such as comments, replies, corrections, errata and editorial introductions are excluded.",
+            "Manually verified accepted/in-press papers are stored in config/accepted_papers.json and labeled separately.",
             "A paper is counted once for each distinct mainland university appearing in its affiliations.",
             "Only institutions with country_code=CN and type=education are included.",
             "Management Science is restricted to works whose OpenAlex primary topic is in the Finance subfield.",
@@ -663,7 +762,7 @@ def write_affiliation_audit(payload: dict[str, Any]) -> None:
                         "title": work.get("title", ""),
                         "work_id": work.get("id", ""),
                         "doi": work.get("doi", ""),
-                        "official_url": work.get("doi") or f"https://openalex.org/{work.get('id', '')}",
+                        "official_url": work.get("doi") or work.get("source_url") or f"https://openalex.org/{work.get('id', '')}",
                         "author": author.get("name", ""),
                         "assigned_mainland_institutions": " | ".join(assigned),
                         "review_flags": " | ".join(author.get("review_flags", [])),
@@ -778,7 +877,14 @@ def main() -> int:
     excluded_ids = load_exclusions()
     affiliation_overrides = load_affiliation_overrides()
     excluded_title_patterns = load_article_filter_patterns()
+    accepted_papers = load_accepted_papers()
     all_institution_ids: set[str] = set()
+    for accepted in accepted_papers:
+        for author in accepted.get("authors") or []:
+            for institution_id in author.get("openalex_institution_ids") or []:
+                normalized = normalize_openalex_id(str(institution_id))
+                if normalized:
+                    all_institution_ids.add(normalized)
     for works in journal_works.values():
         for work in works:
             for raw in extract_paper_institutions(work, excluded_ids).values():
@@ -800,6 +906,7 @@ def main() -> int:
         excluded_ids=excluded_ids,
         affiliation_overrides=affiliation_overrides,
         excluded_title_patterns=excluded_title_patterns,
+        accepted_papers=accepted_papers,
     )
     write_outputs(payload)
     return 0

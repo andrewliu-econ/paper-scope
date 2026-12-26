@@ -69,6 +69,7 @@
       `统计区间 ${meta.from_year}—${meta.to_year}`,
       `中国大陆高校 · ${escapeHtml(meta.institution_filter)}`,
       `待核验署名 ${formatNumber(meta.review_record_count)} 条`,
+      ...(meta.accepted_record_count ? [`已接收/待刊 ${formatNumber(meta.accepted_record_count)} 篇`] : []),
       `生成于 ${formatDate(meta.generated_at)}`,
     ].map((text) => `<span>${text}</span>`).join("");
 
@@ -319,6 +320,9 @@
             const journal = journalByKey.get(paper.work.journal);
             const authors = paper.authors.length ? paper.authors.join("、") : "OpenAlex 未识别到该校作者姓名";
             const reviewFlags = paper.work.review_flags || [];
+            const acceptedBadge = paper.work.status === "accepted"
+              ? `<span class="paper-accepted-badge">已接收/待刊</span>`
+              : "";
             const reviewBadge = reviewFlags.length
               ? `<span class="paper-review-badge" title="${escapeHtml(reviewFlags.join(" | "))}">待核验</span>`
               : "";
@@ -341,7 +345,7 @@
                 <div class="paper-item__meta">
                   <span class="paper-item__year">${escapeHtml(paper.work.year)}</span>
                   <span class="paper-item__journal">${escapeHtml(journal?.short_name || paper.work.journal)}</span>
-                  ${reviewBadge}
+                  ${acceptedBadge}${reviewBadge}
                 </div>
                 <h4><a href="${escapeHtml(paperUrl(paper.work))}" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.work.title)}</a></h4>
                 <p class="paper-item__authors"><span>该校作者</span>${escapeHtml(authors)}</p>

@@ -497,6 +497,17 @@ footer {
 .paper-item h4 a:hover { color: var(--green); text-decoration-color: var(--green); }
 .paper-item__authors { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.75rem; line-height: 1.6; overflow-wrap: anywhere; }
 .paper-item__authors span { display: inline-block; margin-right: 7px; padding: 1px 6px; background: #eee9dd; border-radius: 4px; color: #6c756f; font-size: 0.64rem; font-weight: 700; }
+.paper-accepted-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  background: #e6f1ec;
+  border: 1px solid #a9cdbf;
+  border-radius: 999px;
+  color: var(--green-deep);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
 .paper-review-badge {
   margin-left: auto;
   padding: 2px 7px;
